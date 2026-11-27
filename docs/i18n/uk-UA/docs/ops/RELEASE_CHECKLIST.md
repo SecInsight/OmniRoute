@@ -56,11 +56,13 @@ npm run test:e2e           # необов’язково, але рекомен�
 
 **Одноразове загартування (власник, npmjs.com):** налаштуйте Trusted Publisher для `omniroute` лише в режимі етапу, щоб витік довгоживучого токена не міг `npm publish` безпосередньо з будь-якого місця, де — CI може лише етап; лише випуски 2FA власника.
 
-**Посібник зламаних артефактів (без змін):** `npm deprecate omniroute@<bad> "<reason> — use <fixed>"` як рефлекс за замовчуванням (хвилини, оборотний); `npm unpublish` лише у вікні 72h/no-dependents і ніколи як перший хід. Docker: ніколи не переписуйте тег версії — rollback — це перевказування `latest` на останній хороший дайджест.
+**Посібник зламаних артефактів (без змін):** `npm deprecate omniroute@<bad> "<reason> — use <fixed>"` як рефлекс за замовчуванням (хвилини, оборотний); `npm unpublish` лише у вікні 72h/no-dependents і ніколи як перший хід. Docker: ніколи не переписуйте тег версії — rollback — це перевказування `latest` на останній якісний дайджест.
 
-**Docker Hub `latest` (обов’язковий для кожної стабільної публікації SemVer ):** робочий процес `docker-publish` повинен мати теги** обидва** `X.Y.Z` і, коли `should-promote-latest.sh` погоджується, це найвищий стабільний SemVer, `:latest` з** той самий дайджест** . Після роботи: Дайджест концентратора `latest` дорівнює новому дайджесту SemVer і переміщеному `last_updated`. Не залишайте `:latest` у старішій збірці, поки в примітках до випуску йдеться про виправлення, які існують лише в git. Створення коротких інструкцій use `:latest`; GitOps має продовжувати закріплювати `X.Y.Z`. Перегляньте [канали випуску Docker](../guides/DOCKER_GUIDE.md#release-channels) і #10317.
+**Docker Hub `latest` (обов’язковий для кожної стабільної публікації SemVer ):** робочий процес `docker-publish` повинен мати теги** обидва** `X.Y.Z` і, коли `should-promote-latest.sh` погоджується, це найвищий стабільний SemVer, `:latest` з** той самий дайджест** . Після роботи: дайджест Hub `latest` дорівнює новому дайджесту SemVer і переміщеному `last_updated`. Не залишайте `:latest` у старішій збірці, поки в примітках до випуску йдеться про виправлення, які існують лише в git. Створення коротких інструкцій use `:latest`; GitOps має продовжувати закріплювати `X.Y.Z`. Перегляньте [канали випуску Docker](../guides/DOCKER_GUIDE.md#release-channels) і #10317.
 
-**Організаційний репозиторій Docker Hub (`cheaperinference/omniroute`):** Docker Hub не може переміщувати репозиторій між просторами імен, тому `diegosouzapw/omniroute` зберігає свою історію залучення та кожен випуск, а завдання `mirror-org-dockerhub` `docker-publish` копіює кожну випущену версію (і `:latest` якщо вона підвищена) із `ghcr.io/cheaper-inference/omniroute` до репозиторію організації. Для цього потрібні секрети `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; без них завдання залишається зеленим із попередженням «Docker Hub org дзеркало пропущено», а інші реєстри публікуються нормально. Щоб пізніше опублікувати там випущену версію, запустіть** Дії → Дзеркало зображення Docker у Docker Hub org → Виконати робочий процес** з `version=X.Y.Z` (і `promote_latest` для найвищої стабільної версії): він копіює існуючі зображення, без перебудови.
+**Організаційний репозиторій Docker Hub (`cheaperinference/omniroute`):** Docker Hub не може переміщувати репозиторій між просторами імен, тому `diegosouzapw/omniroute` зберігає свою історію залучення та кожен випуск, а завдання `mirror-org-dockerhub` `docker-publish` копіює кожну випущену версію (і `:latest` якщо вона підвищена) із `ghcr.io/cheaper-inference/omniroute` до репозиторію організації. Для цього потрібні секрети `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; без них завдання залишається зеленим із попередженням «Docker Hub org дзеркало пропущено», а інші реєстри публікуються нормально. Щоб пізніше опублікувати там випущену версію, запустіть** Дії → Дзеркало зображення Docker у Docker Hub org → Виконати робочий процес** з `version=X.Y.Z` (і `promote_latest` для найвищої стабільної версії): він копіює існуючі зображення, без перебудови. Огляд Docker Hub цього сховища встановлюється вручну: API, який його редагує, відхиляє маркери доступу організації.
+
+Той самий робочий процес також копіює кожен випуск до застарілого пакета GHCR `ghcr.io/diegosouzapw/omniroute` до 2027-06-30, тому встановлення, які все ще закріплені на ньому, продовжують оновлюватися; його індекс містить опис "переміщено до `ghcr.io/cheaper-inference/omniroute`". Йому потрібен секрет `GHCR_LEGACY_TOKEN` (класичний особистий маркер доступу `diegosouzapw` із `write:packages`); без нього це завдання пропускається з попередженням «Застаріле дзеркало GHCR пропущено».
 
 ## Швидкий шлях для термінових виправлень (мітка `hotfix`)
 
@@ -389,7 +391,7 @@ node scripts/release/dry-run-lts-cut.mjs --execute --rollback --remote rehearsal
   --target-version 3.8.58 --previous-tag v3.8.57 --advisory freeze,base-green
 ```
 
-Commit bump для розробки створено за допомогою git plumbing (робоче дерево не торкається) і зіштовхує ті самі п’ять файлів, що й коміт для відкриття циклу: `package.json`, `open-sse/package.json`, `electron/package.json`, `package-lock.json` і `docs/openapi.yaml`. Розділ `[4.0.0]` CHANGELOG і його дзеркала i18n відкриваються на `develop` пізніше, перед його першим PR. Сценарій ніколи не змінює теги npm dist-tags — rehearse ті на скретч-пакеті.
+Commit bump для розробки створено за допомогою git plumbing (робоче дерево не торкається) і зіштовхує ті самі п’ять файлів, що й коміт для відкриття циклу: `package.json`, `open-sse/package.json`, `electron/package.json`, `package-lock.json` і `docs/openapi.yaml`. Розділ `[4.0.0]` CHANGELOG і його дзеркала i18n відкриваються на `develop` пізніше, перед його першим PR. Сценарій ніколи не змінює npm dist-tags — rehearse ті на скретч-пакеті.
 
 ### PR попередній перегляд артефакту (збірка один раз, просування тих самих байтів)
 
@@ -399,11 +401,11 @@ Commit bump для розробки створено за допомогою git
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 
-Запуск виконує `npm ci`, `npm run build:release`, `npm run check:pack-artifact`, пакує архів, запускає `npm run check:pack-boot` (фейкові секрети, ефемерний каталог даних), повторно запаковує та виходить з ладу, якщо дайджест не ідентичний, потім записує `artifact-identity.json` (заголовок SHA, базовий SHA, хеш файлу блокування, платформу, арку, вузол ABI, групувальник, політику збірки — `scripts/release/artifact-identity.mjs`) і засвідчує архів в окремій роботі. Просування попереднього перегляду означає встановлення цього архіву: ніколи не перезбирайте з джерела.
+Запуск виконує `npm ci`, `npm run build:release`, `npm run check:pack-artifact`, пакує архів, запускає `npm run check:pack-boot` (фейкові секрети, ефемерні дані dir), повторно запаковує та виходить з ладу, якщо дайджест не ідентичний, потім записує `artifact-identity.json` (заголовок SHA, базовий SHA, хеш файлу блокування, платформу, арку, вузол ABI, групувальник, політику збірки — `scripts/release/artifact-identity.mjs`) і засвідчує архів в окремій роботі. Просування попереднього перегляду означає встановлення цього архіву: ніколи не перезбирайте з джерела.
 
 ### Версія (3.9.0, після GO)
 

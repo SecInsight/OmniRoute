@@ -60,7 +60,9 @@ npm-publish-arbetsflödet publicerar inte längre direkt: det startar den packad
 
 **Docker Hub `latest` (krävs för varje stabil SemVer publicering):** `docker-publish` -arbetsflödet måste tagga** både** `X.Y.Z` och, när `should-promote-latest.sh` överensstämmer är detta den högsta stabila SemVer, `:latest` med** samma sammandrag** . Efter jobbet: Hub `latest` digest är lika med den nya SemVer digest och `last_updated` flyttad. Lämna inte `:latest` på en äldre version medan release notes talar om fixar som bara finns på git. Skriv snabbstarter använd `:latest`; GitOps ska fortsätta att fästa `X.Y.Z`. Se [Docker release-kanaler](../guides/DOCKER_GUIDE.md#release-channels) och #10317.
 
-**Docker Hub organisationsförråd (`cheaperinference/omniroute`):** Docker Hub kan inte flytta ett arkiv mellan namnområden, så `diegosouzapw/omniroute` behåller sin pull-historik och varje release, och `mirror-org-dockerhub` -jobbet för `docker-publish` kopierar varje släppt version (och `:latest` när den marknadsförs) från `ghcr.io/cheaper-inference/omniroute` till organisationens arkiv. Den behöver `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` -hemligheterna; utan dem förblir jobbet grönt med varningen "Docker Hub org mirror skipped" och de andra registren publicerar normalt. För att publicera en släppt version där senare, kör** Åtgärder → Spegla Docker -bilden till Docker Hub org → Kör arbetsflöde** med `version=X.Y.Z` (och `promote_latest` för den högsta stabila versionen): den kopierar befintliga bilder, ingen ombyggnad.
+**Docker Hub organisationsförråd (`cheaperinference/omniroute`):** Docker Hub kan inte flytta ett arkiv mellan namnområden, så `diegosouzapw/omniroute` behåller sin pull-historik och varje release, och `mirror-org-dockerhub` -jobbet för `docker-publish` kopierar varje släppt version (och `:latest` när den marknadsförs) från `ghcr.io/cheaper-inference/omniroute` till organisationens arkiv. Den behöver `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` -hemligheterna; utan dem förblir jobbet grönt med varningen "Docker Hub org mirror skipped" och de andra registren publicerar normalt. För att publicera en släppt version där senare, kör** Åtgärder → Spegla Docker -bilden till Docker Hub org → Kör arbetsflöde** med `version=X.Y.Z` (och `promote_latest` för den högsta stabila versionen): den kopierar befintliga bilder, ingen ombyggnad. Förvarets Docker Hub-översikt ställs in för hand: API som redigerar det avvisar organisationens åtkomsttokens.
+
+Samma arbetsflöde kopierar också varje utgåva till det äldre GHCR paketet `ghcr.io/diegosouzapw/omniroute` fram till 2027-06-30, så installationer som fortfarande är fästa på det uppdateras kontinuerligt; dess index har en beskrivning av "flyttad till `ghcr.io/cheaper-inference/omniroute`". Den behöver `GHCR_LEGACY_TOKEN` hemligheten (en klassisk personlig åtkomsttoken för `diegosouzapw` med `write:packages`); utan det hoppar jobbet över med en "Legacy GHCR mirror skipped"-varning.
 
 ## Snabbspår för hotfixar (etiketten `hotfix`)
 
@@ -399,7 +401,7 @@ Development bump commit är byggt med git plumbing (inget fungerande träd berö
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 

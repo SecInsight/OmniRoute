@@ -11,7 +11,7 @@ Objektív funkciók összehasonlítása a népszerű nyílt forráskódú AI út
 | Funkció                                                   |                OmniRoute 3.8                 |   LiteLLM 1.x   | OpenRouter (SaaS) |    Portkey     |
 | --------------------------------------------------------- | :------------------------------------------: | :-------------: | :---------------: | :------------: |
 | **Szolgáltatók**                                          |                   **329**                    |      ~100       |        ~50        |      ~30       |
-| **Free/no-auth katalógus bejegyzései**                    |                   **155**                    |       n/a       |     áthaladás     |      n/a       |
+| **Ingyenes hozzáféréssel rendelkező szolgáltatók**        |        **50 ingyenes hozzáféréssel**         |       n/a       |     áthaladás     |      n/a       |
 | **Önálló**                                                |                      ✅                      |       ✅        |        ❌         |   ⚠ fizetett   |
 | **OAuth katalógus bejegyzései**                           |                    **23**                    |    részleges    |        ❌         |       ❌       |
 | **Automatikus tartalék kombók**                           |               **22 stratégia**               | prioritás alapú |    szint alapú    |   súlyozott    |
@@ -38,7 +38,7 @@ Objektív funkciók összehasonlítása a népszerű nyílt forráskódú AI út
 
 ## Mikor válasszuk OmniRoute
 
-- Ön házigazda és akar** maximális szolgáltatói lefedettség** (394 szolgáltató, 155 free/no-auth katalógusbejegyzés)
+- Ön házigazda és akar** maximális szolgáltatói lefedettség** (394 szolgáltató, 50 ingyenes hozzáféréssel)
 - Szükséged van a** beépített MCP szerver** (LLM eszközök, memória, eszközként feltárt készségek)
 - Neked kell**A2A protokoll** ügynök-ügynök munkafolyamatokhoz
 - Azt akarod** ujjlenyomat-lopás** (JA3/JA4), hogy elkerülje az upstream CAPTCHAs észlelését

@@ -47,7 +47,7 @@ npm-publish பணிப்பாய்வு நேரடியாக வெள
 
 **பணிப்பாய்வு பச்சை நிறமாக மாறிய பிறகு உரிமையாளர் ஓட்டம்:**
 
-1. `npm stage list omniroute` — ஸ்டேஜ் ஐடியைக் கண்டறியவும் (பணிப்பாய்வு சுருக்கத்திலும் அச்சிடப்பட்டுள்ளது).
+1. `npm stage list omniroute` — நிலை ஐடியைக் கண்டறியவும் (பணிப்பாய்வு சுருக்கத்திலும் அச்சிடப்பட்டுள்ளது).
 2. ஸ்டேஜ் செய்யப்பட்ட பைட்டுகளை சரிபார்க்கவும் (பரிந்துரைக்கப்பட்டது): `npm stage download <id>`, பின்னர் பதிவிறக்கம் செய்யப்பட்ட டார்பாலை ஒரு தற்காலிக முன்னொட்டாக நிறுவி அதை துவக்கவும் (`npm run check:pack-boot` அதே பேக்கை→ நிறுவும்→ பூட் தீர்ப்பை CI இல் தானியங்குபடுத்துகிறது).
 3. `npm stage approve <id>` — 2FA வரியில் IS வெளியிடவும். `npm stage reject <id>` நிராகரிக்கிறது.
 4. பிந்தைய வெளியீட்டு நிகரம்: பிந்தைய வெளியீட்டுச் சரிபார்ப்பு (v3.8.49 திட்டத்தின்WS1.4) வெளியிடப்பட்ட பதிப்பை பொதுப் பதிவேட்டில் இருந்து சுத்தமான கொள்கலனில் நிறுவி அதை துவக்குகிறது.
@@ -58,9 +58,11 @@ npm-publish பணிப்பாய்வு நேரடியாக வெள
 
 **உடைந்த கலைப்புத்தகம் (மாறாமல்):** இயல்புநிலை அனிச்சையாக `npm deprecate omniroute@<bad> "<reason> — use <fixed>"` (நிமிடங்கள், மீளக்கூடியது); `npm unpublish` 72h/no-dependents சாளரத்தின் உள்ளே மட்டுமே மற்றும் முதல் நகர்வாக இல்லை. Docker: பதிப்பு குறிச்சொல்லை மீண்டும் எழுத வேண்டாம் — ரோல்பேக் என்பது `latest` கடைசி நல்ல டைஜெஸ்டுக்கு மீண்டும் சுட்டிக்காட்டுகிறது.
 
-**Docker Hub `latest` (ஒவ்வொரு நிலையான SemVer வெளியீட்டிலும் தேவை):** `docker-publish` பணிப்பாய்வு குறியிட வேண்டும்** இரண்டும்** `X.Y.Z` மற்றும், `should-promote-latest.sh` ஒப்புக்கொண்டால், இது மிக உயர்ந்த நிலையான SemVer ஆகும், `:latest` உடன்** அதே செரிமானம்** . வேலைக்குப் பிறகு: Hub `latest` digest என்பது புதிய SemVer டைஜஸ்ட் மற்றும் `last_updated` நகர்த்தப்பட்டது. `:latest` பழைய கட்டமைப்பில் விடாதீர்கள், வெளியீட்டு குறிப்புகள் ஜிட்டில் மட்டுமே இருக்கும் திருத்தங்களைப் பற்றி பேசுகின்றன. `:latest` பயன்படுத்த விரைவு தொடக்கங்களை எழுதுங்கள்; GitOps `X.Y.Z` ஐப் பின்னிங் செய்ய வேண்டும். [Docker வெளியீட்டு சேனல்கள்](../guides/DOCKER_GUIDE.md#release-channels) மற்றும் #10317 ஐப் பார்க்கவும்.
+**Docker Hub `latest` (ஒவ்வொரு நிலையான SemVer வெளியீட்டிலும் தேவை):** `docker-publish` பணிப்பாய்வு குறியிட வேண்டும்** இரண்டும்** `X.Y.Z` மற்றும், `should-promote-latest.sh` ஒப்புக்கொள்ளும் போது இது மிக உயர்ந்த நிலையான SemVer, `:latest` உடன்** அதே செரிமானம்** . வேலைக்குப் பிறகு: Hub `latest` digest ஆனது புதிய SemVer டைஜஸ்ட் மற்றும் `last_updated` நகர்த்தப்பட்டது. `:latest` பழைய கட்டமைப்பில் விடாதீர்கள், வெளியீட்டு குறிப்புகள் ஜிட்டில் மட்டுமே இருக்கும் திருத்தங்களைப் பற்றி பேசுகின்றன. `:latest` பயன்படுத்த விரைவு தொடக்கங்களை எழுதுங்கள்; GitOps `X.Y.Z` ஐப் பின்னிங் செய்ய வேண்டும். [Docker வெளியீட்டு சேனல்கள்](../guides/DOCKER_GUIDE.md#release-channels) மற்றும் #10317 ஐப் பார்க்கவும்.
 
-**Docker Hub அமைப்பு களஞ்சியம் (`cheaperinference/omniroute`):** Docker Hub ஆனது பெயர்வெளிகளுக்கு இடையில் ஒரு களஞ்சியத்தை நகர்த்த முடியாது, எனவே `diegosouzapw/omniroute` அதன் இழுக்கும் வரலாற்றையும் ஒவ்வொரு வெளியீட்டையும் வைத்திருக்கிறது, மேலும் `docker-publish` இன் `mirror-org-dockerhub` வேலை ஒவ்வொரு வெளியிடப்பட்ட பதிப்பையும் (மேலும் `:latest` ஐ மேம்படுத்தும்போது) `ghcr.io/cheaper-inference/omniroute` இலிருந்து நிறுவன களஞ்சியத்திற்கு நகலெடுக்கிறது. இதற்கு `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ரகசியங்கள் தேவை; அவர்கள் இல்லாமல் "Docker Hub org மிரர் ஸ்கிப்ட்" எச்சரிக்கையுடன் வேலை பச்சையாக இருக்கும், மற்ற பதிவுகள் பொதுவாக வெளியிடப்படும். வெளியிடப்பட்ட பதிப்பை பின்னர் வெளியிட, இயக்கவும்** செயல்கள் → மிரர் Docker படத்தை Docker Hub org → க்கு இயக்கு பணிப்பாய்வு** `version=X.Y.Z` உடன் (மற்றும் மிக உயர்ந்த நிலையான பதிப்பிற்கு `promote_latest` ): இது ஏற்கனவே உள்ள படங்களை நகலெடுக்கிறது, மறுகட்டமைப்பு இல்லை.
+**Docker Hub அமைப்பு களஞ்சியம் (`cheaperinference/omniroute`):** Docker Hub ஆனது பெயர்வெளிகளுக்கு இடையில் ஒரு களஞ்சியத்தை நகர்த்த முடியாது, எனவே `diegosouzapw/omniroute` அதன் இழுக்கும் வரலாற்றையும் ஒவ்வொரு வெளியீட்டையும் வைத்திருக்கிறது, மேலும் `docker-publish` இன் `mirror-org-dockerhub` வேலை ஒவ்வொரு வெளியிடப்பட்ட பதிப்பையும் (மேலும் `:latest` ஐ மேம்படுத்தும்போது) `ghcr.io/cheaper-inference/omniroute` இலிருந்து நிறுவன களஞ்சியத்திற்கு நகலெடுக்கிறது. இதற்கு `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ரகசியங்கள் தேவை; அவை இல்லாமல் "Docker Hub org மிரர் ஸ்கிப்ட்" எச்சரிக்கையுடன் வேலை பச்சையாக இருக்கும், மற்ற பதிவுகள் சாதாரணமாக வெளியிடப்படும். வெளியிடப்பட்ட பதிப்பை பின்னர் வெளியிட, இயக்கவும்** செயல்கள் → மிரர் Docker படத்தை Docker Hub org → க்கு இயக்கு பணிப்பாய்வு** `version=X.Y.Z` உடன் (மற்றும் மிக உயர்ந்த நிலையான பதிப்பிற்கு `promote_latest` ): இது ஏற்கனவே உள்ள படங்களை நகலெடுக்கிறது, மறுகட்டமைப்பு இல்லை. அந்த களஞ்சியத்தின் Docker Hub மேலோட்டம் கைமுறையாக அமைக்கப்பட்டுள்ளது: அதைத் திருத்தும் API நிறுவன அணுகல் டோக்கன்களை நிராகரிக்கிறது.
+
+அதே பணிப்பாய்வு 2027-06-30 வரை லெகசி GHCR தொகுப்பு `ghcr.io/diegosouzapw/omniroute` க்கு ஒவ்வொரு வெளியீட்டையும் நகலெடுக்கிறது, எனவே அதில் பொருத்தப்பட்ட நிறுவல்கள் தொடர்ந்து புதுப்பிக்கப்படுகின்றன; அதன் குறியீடு " `ghcr.io/cheaper-inference/omniroute` க்கு நகர்த்தப்பட்டது" என்ற விளக்கத்தைக் கொண்டுள்ளது. இதற்கு `GHCR_LEGACY_TOKEN` ரகசியம் தேவை ( `diegosouzapw` இன் உன்னதமான தனிப்பட்ட அணுகல் டோக்கன் `write:packages` உடன் ); அது இல்லாமல் "Legacy GHCR கண்ணாடி தவிர்க்கப்பட்டது" என்ற எச்சரிக்கையுடன் வேலை தவிர்க்கப்படுகிறது.
 
 ## ஹாட்ஃபிக்ஸ் விரைவுப் பாதை (`hotfix` லேபிள்)
 
@@ -399,7 +401,7 @@ node scripts/release/dry-run-lts-cut.mjs --execute --rollback --remote rehearsal
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 
@@ -415,7 +417,7 @@ npm install -g ./omniroute-*.tgz                          # preview install
    git push origin <stable-sha>:refs/heads/stable/v3 <develop-sha>:refs/heads/develop
    ```
 
-4. முதல் PR தரையிறங்குவதற்கு முன் `stable/v3` மற்றும் `develop` (ரூல்செட் + மெர்ஜ் வரிசை) ஆகியவற்றைப் பாதுகாக்கவும்.
+4. முதல் PR தரையிறங்குவதற்கு முன் `stable/v3` மற்றும் `develop` (ரூல்செட் + ஒன்றிணைப்பு வரிசை) ஆகியவற்றைப் பாதுகாக்கவும்.
 5. செயலற்ற பணிப்பாய்வுகள் கிளை இருப்பின் மூலம் மாறுகின்றன: `forward-port.yml` ( `stable/v3` க்கு தள்ளவும்), `validate-stable-pr.yml` (PRs to `stable/v3`) மற்றும் `nightly-v4-build.yml` ( `develop` உருவாக்குகிறது). கோ-லைவ்க்கு முன், `secrets.FORWARD_PORT_TOKEN` களஞ்சிய ரகசியத்தை அமைக்கவும் (எனவே CI முன்னோக்கி-போர்ட் PRs இல் இயங்குகிறது); உரிமையாளர் களஞ்சிய மாறி `vars.NIGHTLY_PUBLISH` ஐ `true` ஆக அமைக்கும் வரை இரவு வெளியீடு நிறுத்தப்படும் மற்றும் npm நம்பகமான பதிப்பகம் `nightly-v4-build.yml` ஏற்கும். சேனல் தெளிவுத்திறன் `scripts/release/dist-tag.mjs` ஆகும், அதே தீர்வு `npm-publish.yml` பயன்படுத்துகிறது.
 6. சேனல்களைச் சரிபார்க்கவும்: `npm view omniroute dist-tags --json` `latest` = 3.9.0 ஐக் காட்டுகிறது மற்றும் v4 வெளியிடும் வரை `next` / `nightly` இல்லை.
 7. ரோல்பேக், தேவைப்பட்டால்: `git push origin --delete refs/heads/stable/v3 refs/heads/develop` மற்றும் `npm dist-tag add omniroute@3.8.59 latest`.
